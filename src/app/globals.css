@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-ivory: 251 248 242;
+  --c-cream: 243 236 225;
+  --c-cafe: 74 52 40;
+  --c-champagne: 217 196 165;
+  --c-gold: 168 138 85;
+  --c-olive: 124 132 102;
+  --c-ink: 46 36 30;
+  --f-display: "Cormorant Garamond";
+  --f-serif: "Cormorant Garamond";
+  --f-script: "Pinyon Script";
+  --f-sans: "Jost";
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-weight: 300;
+  }
+  ::selection { background: rgb(var(--c-champagne) / 0.6); }
+  :focus-visible { outline: 1px solid rgb(var(--c-gold)); outline-offset: 3px; }
+  h1, h2, h3, h4 { @apply font-display font-normal; }
+}
+
+@layer components {
+  .paper {
+    background-color: rgb(var(--c-ivory));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .paper-cream { @apply paper; background-color: rgb(var(--c-cream)); }
+  .eyebrow { @apply font-sans uppercase text-[0.68rem] tracking-widest2 text-gold; font-weight: 400; }
+  .rule { @apply h-px w-16 bg-gold/60; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-7 py-3.5 font-sans text-[0.72rem] uppercase tracking-[0.24em]
+      transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed;
+    font-weight: 400;
+  }
+  .btn-solid { @apply btn border-cafe bg-cafe text-ivory hover:bg-ink hover:border-ink; }
+  .btn-line { @apply btn border-cafe/40 text-cafe hover:border-cafe hover:bg-cafe hover:text-ivory; }
+  .btn-light { @apply btn border-ivory/70 text-ivory hover:bg-ivory hover:text-cafe; }
+  .field {
+    @apply w-full border-0 border-b border-cafe/25 bg-transparent px-0 py-2.5 font-serif text-lg text-ink
+      placeholder:text-ink/35 focus:border-gold focus:outline-none focus:ring-0 transition-colors;
+  }
+  .label { @apply eyebrow mb-1 block text-cafe/70; }
+  .prose-wedding p { @apply mb-4 last:mb-0; }
+  .link-u { @apply underline decoration-gold/50 underline-offset-4 hover:decoration-gold; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .print-break { break-before: page; }
+  @page { margin: 14mm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
